@@ -1,0 +1,8 @@
+.pv-page { position: absolute; left: 0px; top: 0px; transform-origin: 0px 0px; }
+.pv-sec { position: relative; overflow: hidden; }
+.pv-sec > img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; }
+.pv-box { position: absolute; }
+.pv-box > img, .ed-img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.pv-box > .sk { position: absolute; inset: 0px; }
+.pv-txt { position: relative; white-space: pre-wrap; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
+.pv-sec > .sk { position: absolute; inset: 0px; border-radius: 0px; }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>블링원 상세페이지 · 스타일 9종</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="pv.css">
+<style>
+:root{--ink:#111;--pink:#FF4FA0;--line:#2a2a2a;--bg:#F2F1EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.top{position:sticky;top:0;z-index:10;background:#0B0B0C;color:#fff;padding:14px 16px 12px}
+.top .in{max-width:900px;margin:0 auto}
+.eyebrow{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#9a9a9a;text-transform:uppercase}
+h1{margin:6px 0 2px;font:700 26px/1.1 Antonio,"Pretendard Variable",sans-serif;letter-spacing:.02em}
+h1 b{color:var(--pink);font-weight:700}
+.note{margin:4px 0 0;font-size:13px;color:#bdbdbd}
+.row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.lab{flex:none;align-self:center;font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:#8a8a8a;width:58px}
+.row button{flex:none;border:1px solid var(--line);background:transparent;color:#e6e6e6;border-radius:999px;padding:7px 13px;font:600 13px/1 "Pretendard Variable",sans-serif;cursor:pointer;white-space:nowrap}
+.row button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.desc{max-width:900px;margin:14px auto 10px;padding:0 16px;font-size:14px;color:#555}
+.desc b{color:var(--ink)}
+.stage{max-width:860px;margin:0 auto 60px;padding:0 16px}
+.frame{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);overflow:hidden;position:relative}
+.frame .pv{position:relative;overflow:hidden}
+.load{padding:80px 0;text-align:center;color:#888;font-size:14px}
+.foot{text-align:center;font:500 11px/1.6 "IBM Plex Mono",monospace;color:#999;letter-spacing:.08em;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="eyebrow">Blingone × Paisley · 1차 테스트</div>
+  <h1>블링원 상세페이지 <b>9 STYLES</b></h1>
+  <p class="note">제품과 스타일을 골라 보세요. 블링원 6개 제품 × 스타일 9종, 모두 54개입니다.</p>
+  <div class="row" id="prod"><span class="lab">PRODUCT</span></div>
+  <div class="row" id="style"><span class="lab">STYLE</span></div>
+</div></header>
+<p class="desc" id="desc"></p>
+<main class="stage"><div class="frame" id="frame"><div class="load">불러오는 중입니다</div></div></main>
+<p class="foot">PAISLEY · 상세페이지 자동 제작 1차 테스트 버전</p>
+<script>
+const P=[['soundcheck','클렌징 폼'],['backstage','젤 크림'],['spotlight','PDRN 세럼'],['encore','톤업 선크림'],['shine','워터리 선크림'],['travelkit','트래블 키트']];
+const K=[['storyline','스토리라인형','고민 체크, 원인, 해결, POINT 순서로 설득하는 구성'],['clean','미니멀더마형','흰 바탕과 고딕 한 종류로 성분과 숫자만 담백하게'],['clinical','임상수치형','큰 숫자와 POINT 번호로 근거를 차례로 보여 주는 구성'],['ingredient','성분기술형','딥네이비 첫 화면과 Q&A로 성분의 차이를 설명하는 구성'],['magazine','감성화보형','피치·로즈 한 계열과 화보 컷으로 분위기를 전하는 구성'],['motion','고밀도광고형','움직이는 컷과 오렌지 띠로 구역마다 눈길을 끄는 구성'],['premium','프리미엄성분스토리형','크림과 다크 블록을 오가며 원료 이야기를 길게 풀어내는 구성'],['stage','스테이지블랙형','검은 무대 바탕에 큰 영문과 핑크 포인트, 블링원 브랜드 톤'],['gifrich','GIF중심형','구역마다 움직이는 컷을 넣고 글은 짧게 끊어 가는 구성']];
+const q=new URLSearchParams(location.search);let p=q.get('p')||'soundcheck',k=q.get('k')||'stage';
+const frame=document.getElementById('frame'),desc=document.getElementById('desc');
+function chips(id,list,cur,set){const el=document.getElementById(id);list.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.v=v;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>set(v);el.appendChild(b)})}
+function mark(){document.querySelectorAll('#prod button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===p));document.querySelectorAll('#style button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
+function fit(){const pv=frame.querySelector('.pv'),pg=frame.querySelector('.pv-page');if(!pv||!pg)return;const s=frame.clientWidth/860;pg.style.transform=`scale(${s})`;pv.style.height=(pg.scrollHeight*s)+'px'}
+let seq=0;
+async function show(){mark();const n=++seq,s=K.find(x=>x[0]===k),pr=P.find(x=>x[0]===p);desc.innerHTML=`<b>${pr[1]} · ${s[1]}</b> — ${s[2]}`;history.replaceState(null,'',`?p=${p}&k=${k}`);frame.innerHTML='<div class="load">불러오는 중입니다</div>';
+ const t=await fetch(`p/${k}_${p}.html`).then(r=>r.text());if(n!==seq)return;frame.innerHTML=t;fit();frame.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit,{once:true}))}
+chips('prod',P,p,v=>{p=v;show()});chips('style',K,k,v=>{k=v;show()});
+addEventListener('resize',fit);show();
+</script>
+</body>
+</html>
